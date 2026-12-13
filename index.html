@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>UPS Easyship מול המתחרים – דשבורד מחירים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brown: #351c15; --gold: #ffb500; --bg: #f6f4f1; --card: #ffffff; --line: #e7e2dc;
+    --text: #231a16; --muted: #75685f; --green: #1e8e4e; --green-bg: #e6f4ec;
+    --red: #c0392b; --red-bg: #fbe9e7; --gray-bg: #f0eeeb;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Assistant', Arial, sans-serif; background: var(--bg); color: var(--text); font-size: 15px; }
+  header { background: var(--brown); color: #fff; padding: 22px 32px 0; }
+  .head-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 26px; font-weight: 800; }
+  h1 span { color: var(--gold); }
+  .updated { font-size: 14px; opacity: .8; }
+  .tabs { display: flex; gap: 4px; margin-top: 18px; }
+  .tab { background: transparent; border: 0; color: #fff; opacity: .7; font: inherit; font-weight: 700; font-size: 16px;
+         padding: 12px 22px; border-radius: 10px 10px 0 0; cursor: pointer; }
+  .tab.active { background: var(--bg); color: var(--brown); opacity: 1; }
+  main { max-width: 1280px; margin: 0 auto; padding: 24px 32px 48px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; margin-bottom: 20px; }
+  .card h2 { margin: 0 0 4px; font-size: 19px; font-weight: 800; }
+  .card .sub { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+  .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+  .filters label { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+  select { width: 100%; font: inherit; padding: 9px 10px; border: 1px solid var(--line); border-radius: 9px; background: #fff; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+  .chip.on { background: var(--brown); color: #fff; border-color: var(--brown); }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .kpi .v { font-size: 30px; font-weight: 800; line-height: 1.1; }
+  .kpi .l { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .kpi.good .v { color: var(--green); } .kpi.bad .v { color: var(--red); }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: right; font-size: 13px; color: var(--muted); font-weight: 700; padding: 9px 10px; border-bottom: 2px solid var(--line); white-space: nowrap; }
+  td { padding: 9px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td.num { font-variant-numeric: tabular-nums; direction: ltr; text-align: right; unicode-bidi: plaintext; }
+  .kpi .v { direction: ltr; text-align: right; unicode-bidi: plaintext; }
+  .cheap { background: var(--green-bg); color: var(--green); font-weight: 700; }
+  .exp { background: var(--red-bg); color: var(--red); font-weight: 700; }
+  .na { color: #b5aca4; }
+  .pos { color: var(--green); font-weight: 700; } .neg { color: var(--red); font-weight: 700; }
+  .ups-col { font-weight: 800; }
+  .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .pill.g { background: var(--green-bg); color: var(--green); } .pill.r { background: var(--red-bg); color: var(--red); }
+  .h2h-pick { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: end; margin-bottom: 16px; }
+  .vs { font-weight: 800; color: var(--muted); padding-bottom: 10px; }
+  .concl { background: var(--brown); color: #fff; border: 0; }
+  .concl h2 { color: var(--gold); }
+  .concl .sub { color: #d9cfc8; }
+  .concl ul { margin: 0; padding: 0 20px 0 0; }
+  .concl li { margin-bottom: 10px; line-height: 1.55; font-size: 16px; }
+  .concl li b { color: var(--gold); }
+  .concl h3 { font-size: 16px; margin: 18px 0 10px; color: #fff; }
+  .notes { color: var(--muted); font-size: 13px; line-height: 1.6; }
+  .warn { background: #fff7e0; border: 1px solid #f3d27a; border-radius: 10px; padding: 10px 14px; font-size: 14px; margin-bottom: 16px; }
+  .hidden { display: none; }
+  .scroll-y { max-height: 560px; overflow: auto; }
+  .scroll-y thead th { position: sticky; top: 0; background: var(--card); z-index: 1; }
+  .excl td { color: #9b918a; background: var(--gray-bg); }
+  .legend-src a { color: var(--brown); }
+  td.wrap { white-space: normal; min-width: 180px; }
+  @media (max-width: 700px) { main { padding: 16px; } header { padding: 16px 16px 0; } .h2h-pick { grid-template-columns: 1fr; } .vs { display: none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="head-row">
+    <h1>UPS Easyship <span>מול המתחרים</span></h1>
+    <div class="updated" id="updated"></div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" data-view="exp">משלוחי יצוא</button>
+    <button class="tab" data-view="dom">משלוחים בארץ</button>
+    <button class="tab" data-view="legend">מקרא שירותים</button>
+  </div>
+</header>
+
+<main>
+  <div class="warn hidden" id="warn"></div>
+
+  <div id="analytics">
+  <section class="card">
+    <h2>סינון</h2>
+    <p class="sub" id="filterSub"></p>
+    <div class="filters" id="filters"></div>
+    <div style="margin-top:14px">
+      <label style="font-size:13px;font-weight:700;color:var(--muted)">מתחרים בהשוואה</label>
+      <div class="chips" id="compChips"></div>
+    </div>
+  </section>
+
+  <div class="kpis" id="kpis"></div>
+
+  <section class="card" id="mainCard">
+    <h2>UPS מול המתחרה הזול ביותר</h2>
+    <p class="sub" id="mainSub"></p>
+    <div class="table-wrap"><table id="mainTable"></table></div>
+  </section>
+
+  <section class="card">
+    <h2>השוואה ראש בראש</h2>
+    <p class="sub">בוחרים חבילה ומשווים אותה לחבילה אחרת או לכל המתחרים, בכל השוואה שבה הן קיימות (לפי הסינון למעלה). הטבלה מציגה את חבילה א' שנבחרה כאן, גם אם בסינון למעלה נבחר שירות UPS אחר.</p>
+    <div class="h2h-pick">
+      <div><label class="lbl">חבילה א'</label><select id="h2hA"></select></div>
+      <div class="vs">מול</div>
+      <div><label class="lbl">חבילה ב'</label><select id="h2hB"></select></div>
+    </div>
+    <div class="table-wrap"><table id="h2hTable"></table></div>
+  </section>
+
+  <section class="card" id="breakCard">
+    <h2>פירוק המחיר</h2>
+    <p class="sub">רכיבי המחיר של כל חבילה לפי הסינון למעלה, ₪. חברות שלא מפרסמות פירוק מופיעות בעמודת "לא מפורט". שורה באפור = לא נכללת בהשוואה.</p>
+    <div class="table-wrap scroll-y"><table id="breakTable"></table></div>
+  </section>
+
+  <section class="card concl">
+    <h2>מסקנות והמלצות</h2>
+    <p class="sub">נכתבות אוטומטית מהנתונים, לפי הסינון הנוכחי</p>
+    <div id="conclusions"></div>
+  </section>
+
+  <section class="notes" id="notes"></section>
+  </div>
+
+  <section class="card hidden" id="legendCard">
+    <h2>מקרא שירותים: מה כל שירות כולל</h2>
+    <p class="sub">זמני ההגעה ושעות המסירה לפי מה שכל חברה מפרסמת באתר שלה. זמנים בימי עסקים, לא כולל יום המסירה לחברה, ולא כולל עיכובי מכס או אזורים מרוחקים.</p>
+    <div class="table-wrap"><table id="legendTable"></table></div>
+  </section>
+</main>
+
+<script>
+/* ===== הגדרות ===== */
+// כתובת ה-Web App של Apps Script שמחזירה את הנתונים. מעדכנים אחרי ה-Deploy.
+const DATA_URL = 'https://script.google.com/macros/s/AKfycbxui9w_mNuEXrm9Y7ciqN8uLnQMHGFeCZKtwTs7WnpLLKAzMd83yo52gIGSTwA2CCBw/exec';
+const UPS = 'UPS Easyship';
+
+// שירותים שמוצגים אבל לא נכנסים להשוואה
+const EXCLUDED = {
+  'דואר ישראל||חבילה דרך האוויר – דואר בקליק': 'חבילה דרך האוויר אינה שירות שליחויות אקספרס',
+  'GetPackage||אקספרס מיידי': 'שליח ייעודי מיידי, אין ל-UPS שירות דומה'
+};
+
+// מחירי "החל מ-": המחיר בפועל עשוי להיות גבוה יותר
+const FROM_PRICE = { 'דיל דליברי||מהיום למחר': true };
+
+// מקרא השירותים (נבדק 13.12.2026). לעדכן ידנית אם חברה משנה את זמני השירות.
+const LEGEND = [
+  // יצוא
+  ['יצוא', 'UPS Easyship', 'Express', '1-3 ימי עסקים', 'בדרך כלל עד 10:30 או 12:00', '', 'https://www.ups.com/il/iw/support/international-tools-resources/international-shipping-services'],
+  ['יצוא', 'UPS Easyship', 'Express Saver', '1-3 ימי עסקים (עד 5)', 'בדרך כלל עד סוף היום', '', 'https://www.ups.com/il/iw/support/international-tools-resources/international-shipping-services'],
+  ['יצוא', 'DHL', 'Express Worldwide', '1-4 ימי עסקים', 'עד סוף יום העסקים', '', 'https://www.dhl.com/discover/he-il/DHL-Services/Services-and-Tools-Page'],
+  ['יצוא', 'FedEx', 'International Priority', '1-3 ימי עסקים', 'עד סוף יום העסקים', '', 'https://www.fedex.com/en-ca/shipping-services/international/at-a-glance.html'],
+  ['יצוא', 'FedEx', 'International Economy', '2-5 ימי עסקים', 'עד סוף היום', 'שירות חסכוני, איטי יותר', 'https://www.fedex.com/en-tw/shipping/services/international-economy.html'],
+  ['יצוא', 'FedEx דרך ShippingToGo', 'Priority', 'כמו FedEx International Priority', 'כמו FedEx', 'משווק של FedEx; איסוף עם שליח', ''],
+  ['יצוא', 'דואר ישראל', 'EMS / EMS – דואר בקליק', '3-5 ימי עסקים ליעדים מרכזיים', 'לא מפורסם', 'לסין אין התחייבות לזמן הגעה', 'https://doar.israelpost.co.il/content/ems-business'],
+  ['יצוא', 'דואר ישראל דרך ShippingToGo', 'EMS', 'כמו EMS של דואר ישראל', 'לא מפורסם', 'משווק; איסוף עם שליח', ''],
+  ['יצוא', 'דואר ישראל', 'חבילה דרך האוויר', 'לא מפורסם', 'לא מפורסם', 'לא בהשוואה: לא שירות שליחויות אקספרס', ''],
+  // בארץ
+  ['בארץ', 'UPS Easyship', 'עד הבית', '1-2 ימי עסקים', 'עד 18:00', 'לא כולל אזורים מרוחקים', 'https://site.ship.co.il/Easyship'],
+  ['בארץ', 'UPS Easyship', 'לחנות / ללוקר', 'עד 2 ימי עסקים', '—', 'מסירה בחנות: חבילה אחת עד 8 ק"ג', 'https://site.ship.co.il/Easyship'],
+  ['בארץ', 'UPS Easyship', 'עד הבית + איסוף עם שליח', '1-2 ימי עסקים', 'עד 18:00', 'מינימום להזמנת איסוף 118 ₪ כולל מע"מ', 'https://site.ship.co.il/Easyship'],
+  ['בארץ', 'דואר ישראל', 'שליחות אקספרס', '2 ימי עסקים (166 יישובים), 3 ימי עסקים (900 יישובים נוספים)', 'לא מפורסם', 'מהסניף עד הבית; רק ליישובים שברשימה', 'https://doar.israelpost.co.il/content/delivery-express'],
+  ['בארץ', 'דואר ישראל', 'שליח מהבית עד הבית', 'עד 2 ימי עסקים', 'לא מפורסם', 'ליישובים שברשימת היעדים העיקרית', 'https://doar.israelpost.co.il/contactus/faq'],
+  ['בארץ', 'דואר ישראל', 'חבילה בארץ / דואר בקליק', 'לא מפורסם', '—', 'מאשנב לאשנב', ''],
+  ['בארץ', 'Boxit', 'Box2Box', '2-5 ימי עסקים', '—', 'מלוקר/חנות ללוקר/חנות; מקור ישן, לאמת', 'https://www.port2port.co.il/article/eCommerce/%D7%94%D7%A4%D7%A6%D7%94-%D7%A4%D7%A0%D7%99%D7%9D-%D7%90%D7%A8%D7%A6%D7%99%D7%AA/%D7%97%D7%91%D7%A8%D7%AA-Boxit-%D7%9E%D7%A9%D7%99%D7%A7%D7%94-%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%99%D7%99%D7%A2%D7%95%D7%93%D7%99-%D7%9C%D7%A2%D7%A1%D7%A7%D7%99%D7%9D-%D7%A7%D7%98%D7%A0%D7%99%D7%9D-%D7%95%D7%91%D7%99%D7%A0%D7%95%D7%A0%D7%99%D7%99%D7%9D/'],
+  ['בארץ', 'דיל דליברי', 'מהיום למחר', 'יום העסקים הבא', 'לא מפורסם', 'הזמנה עד 21:00 יום קודם', 'https://dealdelivery.co.il/'],
+  ['בארץ', 'GetPackage', 'אקספרס מיידי', 'באותו יום', '—', 'לא בהשוואה: שליח ייעודי מיידי', '']
+];
+
+// עמודות פירוק המחיר ביצוא (אחרי המחיר בכל שורה)
+const PARTS = ['בסיס', 'דלק', 'עומס', 'עמלת תפעול', 'לא מפורט / אחר', 'הצהרת יצוא'];
+
+const VIEWS = {
+  exp: {
+    title: 'יצוא', vat: 'לא כולל מע"מ',
+    dims: [
+      { key: 2, label: 'יעד' },
+      { key: 3, label: 'סוג משלוח' },
+      { key: 4, label: 'אופן מסירה' }
+    ],
+    upsServiceFilter: true,
+    mainTable: false,
+    breakdown: true,
+    notes: [
+      'המחיר הקובע הוא המחיר במחשבון של כל חברה. בלי מחשבון: המחירון הרשמי.',
+      'ערך מוצהר בהשוואה: 150$. ב-UPS הצהרת היצוא (25.08 ₪) כבר כלולה במחיר בטובין.',
+      'עמלות הצהרת יצוא של המתחרים (DHL‏ 130 ₪, FedEx‏ 131 ₪ + מע"מ מעל 200$ או 20 ק"ג) לא נוספו למחיר.',
+      'אחוז הפער מחושב ביחס למחיר המתחרה.',
+      'ShippingToGo: מחיר לפרטיים לפי האתר שלהם, בבדיקה מול המחשבון.',
+      'חבילה דרך האוויר של דואר ישראל לא נכללת, כי ההשוואה היא רק בין שירותי שליחויות אקספרס.'
+    ]
+  },
+  dom: {
+    title: 'בארץ', vat: 'כולל מע"מ',
+    dims: [
+      { key: 4, label: 'אופן משלוח' },
+      { key: 2, label: 'מסלול' },
+      { key: 3, label: 'משקל' }
+    ],
+    upsServiceFilter: false,
+    mainTable: true,
+    breakdown: false,
+    notes: [
+      'UPS נבדק כל שבוע במחשבון. מחירי המתחרים מתעדכנים פעם בחודש.',
+      'מחיר "החל מ-" (דיל דליברי) נספר כמחיר, ולכן המחיר בפועל אצלם עשוי להיות גבוה יותר.',
+      'ההשוואה היא שליח מול שליח ונקודה מול נקודה.',
+      'אחוז הפער מחושב ביחס למחיר המתחרה.'
+    ]
+  }
+};
+
+/* ===== מצב ===== */
+let DATA = null;
+let view = 'exp';
+const ALL = '__all__';
+const state = { exp: { f: {}, comps: null, upsSvc: 'הכל', a: '', b: ALL }, dom: { f: {}, comps: null, a: '', b: '' } };
+
+/* ===== עזרים ===== */
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmt = (n) => n == null ? '—' : Number(n).toLocaleString('he-IL', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+const pct = (n) => (n > 0 ? '+' : '') + n.toFixed(1) + '%';
+const uniq = (arr) => [...new Set(arr)];
+const optKey = (r) => r[0] + '||' + r[1];
+const optName = (k) => k.replace('||', ' – ');
+const avg = (a) => a.length ? a.reduce((s, x) => s + x, 0) / a.length : 0;
+const nis = (n) => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toLocaleString('he-IL', { maximumFractionDigits: 2 }) + ' ₪';
+const nisAbs = (n) => Math.abs(n).toLocaleString('he-IL', { maximumFractionDigits: 2 }) + ' ₪';
+
+function rows() { return DATA[view].map((r) => ({ company: r[0], service: r[1], r: r, price: r[5] })); }
+
+function groupKey(r) { return VIEWS[view].dims.map((d) => r[d.key]).join(' | '); }
+
+function filtered() {
+  const st = state[view];
+  return rows().filter((x) => VIEWS[view].dims.every((d) => !st.f[d.key] || st.f[d.key] === 'הכל' || x.r[d.key] === st.f[d.key]));
+}
+
+/* ===== בניית הסינון ===== */
+function buildFilters() {
+  const st = state[view];
+  const all = rows();
+  let html = '';
+  VIEWS[view].dims.forEach((d) => {
+    const vals = uniq(all.map((x) => x.r[d.key]));
+    html += '<div><label>' + d.label + '</label><select data-dim="' + d.key + '"><option>הכל</option>' +
+      vals.map((v) => '<option' + (st.f[d.key] === v ? ' selected' : '') + '>' + esc(v) + '</option>').join('') + '</select></div>';
+  });
+  if (VIEWS[view].upsServiceFilter) {
+    const svcs = uniq(all.filter((x) => x.company === UPS).map((x) => x.service));
+    html += '<div><label>שירות UPS בהשוואה</label><select id="upsSvc">' +
+      ['הכל', 'הכי זול'].map((o) => '<option' + (st.upsSvc === o ? ' selected' : '') + '>' + o + '</option>').join('') +
+      svcs.map((s) => '<option' + (st.upsSvc === s ? ' selected' : '') + '>' + esc(s) + '</option>').join('') + '</select></div>';
+  }
+  $('filters').innerHTML = html;
+  $('filters').querySelectorAll('select[data-dim]').forEach((s) => s.onchange = () => { st.f[s.dataset.dim] = s.value; render(); });
+  if ($('upsSvc')) $('upsSvc').onchange = (e) => {
+    st.upsSvc = e.target.value;
+    // כשבוחרים שירות UPS מסוים, גם חבילה א' בראש בראש עוברת אליו, כדי שהטבלה והמסקנות יציגו אותו פער
+    if (st.upsSvc !== 'הכל' && st.upsSvc !== 'הכי זול') st.a = UPS + '||' + st.upsSvc;
+    render();
+  };
+
+  const comps = uniq(all.filter((x) => x.company !== UPS).map((x) => x.company));
+  if (!st.comps) st.comps = comps.slice();
+  $('compChips').innerHTML = comps.map((c) =>
+    '<button class="chip' + (st.comps.includes(c) ? ' on' : '') + '" data-c="' + esc(c) + '">' + esc(c) + '</button>').join('');
+  $('compChips').querySelectorAll('.chip').forEach((b) => b.onclick = () => {
+    const c = b.dataset.c;
+    st.comps = st.comps.includes(c) ? st.comps.filter((x) => x !== c) : st.comps.concat(c);
+    buildFilters(); render();
+  });
+  $('filterSub').textContent = 'מחירים ב-₪, ' + VIEWS[view].vat + '. בחירה בסינון משנה את הטבלאות, המדדים והמסקנות.';
+}
+
+/* ===== חישוב ההשוואות ===== */
+function comparisons() {
+  const st = state[view];
+  const groups = {};
+  filtered().forEach((x) => {
+    if (x.price == null || x.price === '') return;
+    const g = groupKey(x.r);
+    (groups[g] = groups[g] || { key: g, r: x.r, ups: [], comp: [], excluded: [] });
+    if (x.company === UPS) groups[g].ups.push(x);
+    else if (EXCLUDED[optKey(x.r)]) groups[g].excluded.push(x);
+    else if (st.comps.includes(x.company)) groups[g].comp.push(x);
+  });
+  const out = [];
+  Object.values(groups).forEach((g) => {
+    let ups = g.ups;
+    if (!ups.length || !g.comp.length) return;
+    let pick;
+    if (view === 'exp' && st.upsSvc === 'הכל') pick = ups;                       // כל שירות של UPS בנפרד
+    else if (view === 'exp' && st.upsSvc !== 'הכי זול') pick = ups.filter((u) => u.service === st.upsSvc);
+    else pick = [ups.reduce((a, b) => (b.price < a.price ? b : a))];             // השירות הזול של UPS
+    const best = g.comp.reduce((a, b) => (b.price < a.price ? b : a));
+    const compAvg = avg(g.comp.map((c) => c.price));
+    pick.forEach((u) => out.push({
+      key: g.key, r: g.r, ups: u, best: best, compAvg: compAvg, comps: g.comp,
+      gap: u.price - best.price,
+      gapPct: (u.price - best.price) / best.price * 100,
+      avgPct: (u.price - compAvg) / compAvg * 100,
+      rank: 1 + g.comp.filter((c) => c.price < u.price).length,
+      n: g.comp.length + 1
+    }));
+  });
+  return out;
+}
+
+/* ===== מתחרה יחיד ===== */
+// מחזיר את שם המתחרה אם בכל ההשוואות יש רק מתחרה אחד (אותה חברה ואותו שירות), אחרת null
+function singleComp(cmp) {
+  const keys = uniq(cmp.flatMap((c) => c.comps.map((x) => x.company + ' – ' + x.service)));
+  return keys.length === 1 ? keys[0] : null;
+}
+
+// איזה שירות של UPS נכנס למדדים ולמסקנות
+function upsLabel(cmp) {
+  const svcs = uniq(cmp.map((c) => c.ups.service));
+  if (view !== 'exp' || !svcs.length) return 'UPS';
+  if (svcs.length === 1) return 'UPS ' + svcs[0];
+  return state.exp.upsSvc === 'הכי זול' ? 'UPS (השירות הזול בכל השוואה)' : 'UPS (ממוצע ' + svcs.join(' ו-') + ')';
+}
+
+/* ===== מדדים ===== */
+function renderKpis(cmp) {
+  // אותה שיטה כמו במסקנות: ממוצע ההפרש ביחס לממוצע מחיר המתחרים
+  const avgBest = avg(cmp.map((c) => c.gap)) / avg(cmp.map((c) => c.best.price)) * 100;
+  const avgAll = avg(cmp.map((c) => c.ups.price - c.compAvg)) / avg(cmp.map((c) => c.compAvg)) * 100;
+  const k = (v, l, cls) => '<div class="kpi ' + (cls || '') + '"><div class="v">' + v + '</div><div class="l">' + l + '</div></div>';
+  const one = singleComp(cmp);
+  const u = esc(upsLabel(cmp));
+  if (cmp.length && one) { // מתחרה אחד: ממוצע המתחרים = המתחרה הזול, ולכן קובייה אחת
+    $('kpis').innerHTML = k(pct(avgBest), u + ' מול ' + esc(one), avgBest <= 0 ? 'good' : 'bad');
+    return;
+  }
+  $('kpis').innerHTML = cmp.length ? [
+    k(pct(avgAll), u + ' מול ממוצע המתחרים', avgAll <= 0 ? 'good' : 'bad'),
+    k(pct(avgBest), u + ' מול המתחרה הזול בכל השוואה', avgBest <= 0 ? 'good' : 'bad')
+  ].join('') : k('—', 'אין השוואות בסינון הזה');
+}
+
+/* ===== טבלה ראשית ===== */
+function renderMain(cmp) {
+  const dims = VIEWS[view].dims;
+  let h = '<thead><tr>' + dims.map((d) => '<th>' + d.label + '</th>').join('') +
+    '<th>שירות UPS</th><th>מחיר UPS</th><th>המתחרה הזול</th><th>מחיר המתחרה</th><th>פער ₪</th><th>פער %</th><th>מקום UPS</th></tr></thead><tbody>';
+  cmp.sort((a, b) => b.gapPct - a.gapPct).forEach((c) => {
+    const upsCls = c.rank === 1 ? 'cheap' : (c.rank === c.n ? 'exp' : '');
+    const bestCls = c.rank === 1 ? '' : 'cheap';
+    const gapCls = c.gap <= 0 ? 'pos' : 'neg';
+    h += '<tr>' + dims.map((d) => '<td>' + esc(c.r[d.key]) + '</td>').join('') +
+      '<td>' + esc(c.ups.service) + '</td>' +
+      '<td class="num ups-col ' + upsCls + '">' + fmt(c.ups.price) + '</td>' +
+      '<td>' + esc(c.best.company + ' – ' + c.best.service) + '</td>' +
+      '<td class="num ' + bestCls + '">' + fmt(c.best.price) + '</td>' +
+      '<td class="num ' + gapCls + '">' + nis(c.gap) + '</td>' +
+      '<td class="num ' + gapCls + '">' + pct(c.gapPct) + '</td>' +
+      '<td><span class="pill ' + (c.rank === 1 ? 'g' : 'r') + '">' + c.rank + ' מתוך ' + c.n + '</span></td></tr>';
+  });
+  $('mainTable').innerHTML = h + '</tbody>';
+  $('mainSub').textContent = 'ירוק = הזול בשורה, אדום = היקר. בעמודות הפער: ירוק כשהפער לטובת UPS, אחרת אדום. ממוין מהפער הגדול לרעת UPS.';
+}
+
+/* ===== ראש בראש ===== */
+function renderH2H() {
+  const st = state[view];
+  const opts = uniq(rows().filter((x) => !EXCLUDED[optKey(x.r)]).map((x) => optKey(x.r))).sort((a, b) => (a.startsWith(UPS) ? -1 : 0) - (b.startsWith(UPS) ? -1 : 0));
+  if (!st.a || !opts.includes(st.a)) st.a = opts.find((o) => o.startsWith(UPS)) || opts[0];
+  if (st.b !== ALL && (!st.b || !opts.includes(st.b))) st.b = opts.find((o) => !o.startsWith(UPS)) || opts[1];
+  const sel = (cur, withAll) => (withAll ? '<option value="' + ALL + '"' + (cur === ALL ? ' selected' : '') + '>כל המתחרים</option>' : '') +
+    opts.map((o) => '<option value="' + esc(o) + '"' + (o === cur ? ' selected' : '') + '>' + esc(optName(o)) + '</option>').join('');
+  $('h2hA').innerHTML = sel(st.a, false); $('h2hB').innerHTML = sel(st.b, true);
+  $('h2hA').onchange = (e) => { st.a = e.target.value; renderH2H(); };
+  $('h2hB').onchange = (e) => { st.b = e.target.value; renderH2H(); };
+
+  const dims = VIEWS[view].dims;
+  const isComp = (x) => x.company !== UPS && !EXCLUDED[optKey(x.r)] && st.comps.includes(x.company);
+  // לכל השוואה: המחיר של א', ומחירי כל המתחרים
+  const map = {};
+  filtered().forEach((x) => {
+    const g = groupKey(x.r);
+    const m = map[g] = map[g] || { r: x.r, comps: {} };
+    const k = optKey(x.r);
+    if (k === st.a) m.a = x.price;
+    if (k === st.b) m.b = x.price;
+    if (isComp(x) && k !== st.a) m.comps[k] = x.price;
+  });
+  const all = st.b === ALL;
+  const list = Object.values(map).filter((m) => m.a != null && (all ? Object.keys(m.comps).length : m.b != null));
+  const compCols = all ? uniq(list.flatMap((m) => Object.keys(m.comps))) : [];
+
+  let h = '<thead><tr>' + dims.map((d) => '<th>' + d.label + '</th>').join('') + '<th>' + esc(optName(st.a)) + '</th>' +
+    (all ? compCols.map((c) => '<th>' + esc(optName(c)) + '</th>').join('')
+         : '<th>' + esc(optName(st.b)) + '</th><th>הפרש ₪ (א׳ פחות ב׳)</th><th>הפרש % (ביחס ל-ב׳)</th>') +
+    '<th>המתחרה הזול</th><th>מחיר המתחרה הזול</th>' +
+    (all ? '<th>פער ₪ (א׳ פחות הזול)</th><th>פער % (ביחס לזול)</th>' : '') + '<th>מקום א׳</th></tr></thead><tbody>';
+  const span = dims.length + (all ? compCols.length + 6 : 8);
+  if (!list.length) h += '<tr><td colspan="' + span + '" class="na">אין השוואות מתאימות בסינון הזה</td></tr>';
+
+  let aWins = 0;
+  const diffs = [], diffsNis = [];
+  list.forEach((m) => {
+    const prices = Object.values(m.comps);
+    const bestKey = Object.keys(m.comps).reduce((x, y) => (m.comps[y] < m.comps[x] ? y : x), Object.keys(m.comps)[0]);
+    const best = bestKey ? m.comps[bestKey] : null;
+    const rowPrices = [m.a].concat(prices);
+    const lo = Math.min(...rowPrices), hi = Math.max(...rowPrices);
+    const cls = (p) => (rowPrices.length > 1 && p === lo ? 'cheap' : (rowPrices.length > 1 && p === hi ? 'exp' : ''));
+    const rank = 1 + prices.filter((p) => p < m.a).length;
+    if (rank === 1) aWins++;
+    const ref = all ? best : m.b;
+    const diff = m.a - ref, p = diff / ref * 100;
+    diffs.push(p); diffsNis.push(diff);
+    const dCls = diff <= 0 ? 'pos' : 'neg';
+    h += '<tr>' + dims.map((d) => '<td>' + esc(m.r[d.key]) + '</td>').join('') +
+      '<td class="num ups-col ' + cls(m.a) + '">' + fmt(m.a) + '</td>' +
+      (all ? compCols.map((c) => m.comps[c] == null ? '<td class="na">—</td>' : '<td class="num ' + cls(m.comps[c]) + '">' + fmt(m.comps[c]) + '</td>').join('')
+           : '<td class="num ' + cls(m.b) + '">' + fmt(m.b) + '</td>' +
+             '<td class="num ' + dCls + '">' + nis(diff) + '</td><td class="num ' + dCls + '">' + pct(p) + '</td>') +
+      '<td>' + (bestKey ? esc(optName(bestKey)) : '—') + '</td><td class="num">' + fmt(best) + '</td>' +
+      (all ? '<td class="num ' + dCls + '">' + nis(diff) + '</td><td class="num ' + dCls + '">' + pct(p) + '</td>' : '') +
+      '<td><span class="pill ' + (rank === 1 ? 'g' : 'r') + '">' + rank + ' מתוך ' + (prices.length + 1) + '</span></td></tr>';
+  });
+  if (list.length > 1) { // שורת סיכום רק כשיש יותר מהשוואה אחת
+    const vs = all ? 'המתחרה הזול' : optName(st.b);
+    h += '<tr><td colspan="' + dims.length + '"><b>סיכום</b></td><td colspan="' + (span - dims.length) + '"><b>' + esc(optName(st.a)) +
+      ' במקום הראשון ב-' + aWins + ' מתוך ' + list.length + ' השוואות. מול ' + esc(vs) + ': הפרש ממוצע ' +
+      pct(avg(diffs)) + ' (' + nis(avg(diffsNis)) + ')</b></td></tr>';
+  }
+  $('h2hTable').innerHTML = h + '</tbody>';
+}
+
+/* ===== מסקנות ===== */
+function renderConclusions(cmp) {
+  if (!cmp.length) { $('conclusions').innerHTML = '<p>אין השוואות בסינון הזה.</p>'; return; }
+  const segDim = VIEWS[view].dims[view === 'exp' ? 1 : 0]; // יצוא: לפי סוג משלוח, בארץ: לפי אופן משלוח
+  // "זול ב-X% (Y ₪)" או "יקר ב-X% (Y ₪)"
+  const vsText = (p, n, female) => Math.abs(p) < 0.5 ? '<b>כמעט ' + (female ? 'זהה' : 'זהה') + '</b> (הפרש של ' + nisAbs(n) + ')' : '<b>' + (p <= 0 ? (female ? 'זולה' : 'זול') : (female ? 'יקרה' : 'יקר')) + ' ב-' +
+    Math.abs(p).toFixed(1) + '%</b> (' + nisAbs(n) + ')';
+  // האחוז מחושב מאותם ממוצעים כמו הסכום, כדי שהכיוון (זול / יקר) יהיה זהה בשניהם
+  const vsPair = (list, refOf, female) => {
+    const d = avg(list.map((c) => c.ups.price - refOf(c))), ref = avg(list.map(refOf));
+    return vsText(d / ref * 100, d, female);
+  };
+  const li = [];
+  const wins = cmp.filter((c) => c.rank === 1).length;
+
+  const one = singleComp(cmp);
+  if (one) {
+    // מתחרה אחד: ממוצע המתחרים והמתחרה הזול הם אותו דבר, ולכן משפט אחד
+    li.push('בממוצע, המחיר של ' + esc(upsLabel(cmp)) + ' ' + vsPair(cmp, (c) => c.best.price) + ' לעומת ' + esc(one) + '.');
+  } else {
+    li.push('בממוצע, המחיר של ' + esc(upsLabel(cmp)) + ' ' + vsPair(cmp, (c) => c.compAvg) +
+      ' לעומת ממוצע המתחרים, ו' + vsPair(cmp, (c) => c.best.price) +
+      ' לעומת המתחרה הזול ביותר בכל השוואה.');
+    if (cmp.length > 1) li.push('UPS הכי זולה ב-<b>' + wins + ' מתוך ' + cmp.length + '</b> השוואות.');
+  }
+
+  const bySeg = {};
+  cmp.forEach((c) => { (bySeg[c.r[segDim.key]] = bySeg[c.r[segDim.key]] || []).push(c); });
+  // שורה לכל מקטע רק כשיש יותר ממקטע אחד (אחרת היא חוזרת על השורה הראשונה)
+  if (Object.keys(bySeg).length > 1) Object.keys(bySeg).forEach((s) => {
+    const l = bySeg[s];
+    li.push(esc(segDim.label) + ' "' + esc(s) + '": UPS ' + vsPair(l, (c) => c.best.price, true) +
+      ' בממוצע לעומת המתחרה הזול.');
+  });
+
+  // המלצות: שורה או שתיים לכל מקטע
+  const rec = [];
+  const where = (c) => VIEWS[view].dims.filter((d) => d.key !== segDim.key).map((d) => c.r[d.key]).join(', ') +
+    (view === 'exp' ? ', ' + c.ups.service : '');
+  Object.keys(bySeg).forEach((s) => {
+    const list = bySeg[s];
+    const cheaper = list.filter((c) => c.gap < 0);
+    const pricier = list.filter((c) => c.gap > 0);
+    if (cheaper.length) {
+      // כמה אפשר להעלות ועדיין להישאר הכי זולים (ביחס למחיר UPS)
+      const tight = cheaper.reduce((x, y) => ((y.best.price - y.ups.price) / y.ups.price < (x.best.price - x.ups.price) / x.ups.price ? y : x));
+      const room = (tight.best.price - tight.ups.price) / tight.ups.price * 100;
+      if (room >= 2) {
+        rec.push('<b>' + esc(s) + '</b>: UPS הכי זולה ב-' + cheaper.length + ' מתוך ' + list.length + ' השוואות. ' +
+          'מומלץ לשקול <b>העלאת מחיר של עד ' + room.toFixed(1) + '%</b> (עד ' + nisAbs(tight.best.price - tight.ups.price) +
+          ' בהשוואה הצמודה ביותר) בהשוואות האלה, ו-UPS עדיין תישאר הכי זולה.');
+      }
+    }
+    if (pricier.length) {
+      const cuts = pricier.map((c) => (c.ups.price - c.best.price) / c.ups.price * 100);
+      const cutsNis = pricier.map((c) => c.ups.price - c.best.price);
+      const byComp = {};
+      pricier.forEach((c) => { const k = c.best.company + ' – ' + c.best.service; byComp[k] = (byComp[k] || 0) + 1; });
+      const main = Object.keys(byComp).sort((x, y) => byComp[y] - byComp[x])[0];
+      const worst = pricier.reduce((x, y) => (y.gapPct > x.gapPct ? y : x));
+      const lo = Math.min(...cuts), hi = Math.max(...cuts);
+      const loN = Math.min(...cutsNis), hiN = Math.max(...cutsNis);
+      const fromNote = FROM_PRICE[main.replace(' – ', '||')] ? ' (מחיר "החל מ-")' : '';
+      if (pricier.length === 1) {
+        // השוואה אחת: משפט אחד, בלי ממוצעים וטווחים
+        rec.push('<b>' + esc(s) + '</b> (' + esc(where(worst)) + '): כדי להשתוות ל-' + esc(main) + fromNote +
+          ' מומלץ <b>להוריד את המחיר ב-' + cuts[0].toFixed(1) + '%</b> (' + nisAbs(cutsNis[0]) + '), מ-' +
+          fmt(worst.ups.price) + ' ל-' + fmt(worst.best.price) + ' ₪.');
+        return;
+      }
+      rec.push('<b>' + esc(s) + '</b>: UPS יקרה מ' + (one ? '-' + esc(one) : 'המתחרה הזול') + ' ב-' + pricier.length + ' מתוך ' + list.length + ' השוואות. ' +
+        'כדי להתקרב למחיר ' + (one ? 'שלו' : 'המתחרים') + ' מומלץ <b>להוריד את המחיר ב-' + avg(cuts).toFixed(1) + '% בממוצע</b> (' + nisAbs(avg(cutsNis)) + ')' +
+        (hi - lo >= 1 ? ', בין ' + lo.toFixed(1) + '% ל-' + hi.toFixed(1) + '% (' + nisAbs(loN) + ' עד ' + nisAbs(hiN) + ')' : '') +
+        (one ? fromNote + '. ' : '. המתחרה הזול ברוב המקרים: ' + esc(main) + fromNote + '. ') +
+        'הפער הגדול ביותר: ' + esc(where(worst)) + ', מ-' + fmt(worst.ups.price) + ' ל-' + fmt(worst.best.price) + ' ₪ (הורדה של ' +
+        nisAbs(worst.gap) + ').');
+    }
+  });
+
+  $('conclusions').innerHTML = '<h3>מה המספרים אומרים</h3><ul>' + li.map((x) => '<li>' + x + '</li>').join('') + '</ul>' +
+    '<h3>המלצות מחיר</h3>' + (rec.length ? '<ul>' + rec.map((x) => '<li>' + x + '</li>').join('') + '</ul>' : '<p>אין המלצה לשינוי מחיר בסינון הזה.</p>') +
+    '<p class="sub" style="margin-top:14px">אחוז ההורדה וההעלאה מחושב ביחס למחיר הנוכחי של UPS. אחוז הפער מחושב ביחס למחיר המתחרה. הסכומים בסוגריים הם ממוצע ההפרש בשקלים לחבילה. ההמלצות מבוססות על מחיר בלבד, בלי זמני מסירה, איכות שירות ועלויות.</p>';
+}
+
+/* ===== פירוק המחיר ===== */
+function renderBreakdown() {
+  const st = state[view];
+  const dims = VIEWS[view].dims;
+  const list = filtered().filter((x) => x.price > 0 &&
+    (x.company === UPS ? (st.upsSvc === 'הכל' || st.upsSvc === 'הכי זול' || x.service === st.upsSvc) : st.comps.includes(x.company)));
+  list.sort((a, b) => groupKey(a.r).localeCompare(groupKey(b.r), 'he') || a.price - b.price);
+  const cell = (v) => v ? '<td class="num">' + fmt(v) + '</td>' : '<td class="na">—</td>';
+  let h = '<thead><tr>' + dims.map((d) => '<th>' + d.label + '</th>').join('') + '<th>חברה – שירות</th>' +
+    PARTS.map((p) => '<th>' + p + '</th>').join('') + '<th>סה"כ במחשבון</th></tr></thead><tbody>';
+  if (!list.length) h += '<tr><td colspan="' + (dims.length + PARTS.length + 2) + '" class="na">אין נתונים בסינון הזה</td></tr>';
+  list.forEach((x) => {
+    const parts = PARTS.map((_, i) => Number(x.r[6 + i]) || 0);
+    h += '<tr' + (EXCLUDED[optKey(x.r)] ? ' class="excl"' : '') + '>' + dims.map((d) => '<td>' + esc(x.r[d.key]) + '</td>').join('') +
+      '<td' + (x.company === UPS ? ' class="ups-col"' : '') + '>' + esc(x.company + ' – ' + x.service) + '</td>' +
+      parts.map(cell).join('') + '<td class="num ups-col">' + fmt(x.price) + '</td></tr>';
+  });
+  $('breakTable').innerHTML = h + '</tbody>';
+}
+
+/* ===== מקרא ===== */
+function renderLegend() {
+  let h = '<thead><tr><th>סוג</th><th>חברה</th><th>שירות</th><th>זמן הגעה</th><th>שעת מסירה</th><th>הערות</th><th>מקור</th></tr></thead><tbody>';
+  LEGEND.forEach((r, i) => {
+    const sep = i > 0 && r[0] !== LEGEND[i - 1][0] ? ' style="border-top:2px solid var(--brown)"' : '';
+    h += '<tr' + sep + (r[5].startsWith('לא בהשוואה') ? ' class="excl"' : '') + '><td>' + esc(r[0]) + '</td><td' + (r[1] === UPS ? ' class="ups-col"' : '') + '>' +
+      esc(r[1]) + '</td><td>' + esc(r[2]) + '</td><td class="wrap">' + esc(r[3]) + '</td><td>' + esc(r[4]) + '</td><td class="wrap">' +
+      esc(r[5]) + '</td><td class="legend-src">' + (r[6] ? '<a href="' + esc(r[6]) + '" target="_blank" rel="noopener">קישור</a>' : '—') + '</td></tr>';
+  });
+  $('legendTable').innerHTML = h + '</tbody>';
+}
+
+/* ===== ציור ===== */
+function render() {
+  const cmp = comparisons();
+  renderKpis(cmp);
+  $('mainCard').classList.toggle('hidden', !VIEWS[view].mainTable);
+  if (VIEWS[view].mainTable) renderMain(cmp);
+  renderH2H();
+  $('breakCard').classList.toggle('hidden', !VIEWS[view].breakdown);
+  if (VIEWS[view].breakdown) renderBreakdown();
+  renderConclusions(cmp);
+  $('notes').innerHTML = '<b>הערות:</b> ' + VIEWS[view].notes.map(esc).join(' · ');
+}
+
+function setView(v) {
+  document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.dataset.view === v));
+  const legend = v === 'legend';
+  $('analytics').classList.toggle('hidden', legend);
+  $('legendCard').classList.toggle('hidden', !legend);
+  if (legend) { renderLegend(); return; }
+  view = v;
+  buildFilters(); render();
+}
+
+document.querySelectorAll('.tab').forEach((t) => t.onclick = () => setView(t.dataset.view));
+
+async function init() {
+  try {
+    if (window.EMBEDDED_DATA) {
+      DATA = window.EMBEDDED_DATA;
+    } else {
+      const key = new URLSearchParams(location.search).get('key') || '';
+      const res = await fetch(DATA_URL + '?agent=dashboard&key=' + encodeURIComponent(key));
+      DATA = await res.json();
+      if (!DATA.ok) throw new Error(DATA.error || 'שגיאה בטעינת הנתונים');
+    }
+    $('updated').textContent = 'עודכן: ' + DATA.updated;
+    if (DATA.warning) { $('warn').textContent = DATA.warning; $('warn').classList.remove('hidden'); }
+    setView('exp');
+  } catch (e) {
+    document.querySelector('main').innerHTML = '<div class="card"><h2>לא הצלחנו לטעון את הנתונים</h2><p class="sub">' + esc(e.message) + '</p></div>';
+  }
+}
+init();
+</script>
+</body>
+</html>
