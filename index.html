@@ -377,7 +377,10 @@ function renderMain(cmp) {
 /* ===== ראש בראש ===== */
 function renderH2H() {
   const st = state[view];
-  const opts = uniq(rows().filter((x) => !EXCLUDED[optKey(x.r)]).map((x) => optKey(x.r))).sort((a, b) => (a.startsWith(UPS) ? -1 : 0) - (b.startsWith(UPS) ? -1 : 0));
+  // רק חבילות שקיימות בסינון הנוכחי (ובמתחרים שנבחרו)
+  const opts = uniq(filtered().filter((x) => !EXCLUDED[optKey(x.r)] && x.price != null && x.price !== '' && (x.company === UPS || st.comps.includes(x.company)))
+    .map((x) => optKey(x.r))).sort((a, b) => (a.startsWith(UPS) ? -1 : 0) - (b.startsWith(UPS) ? -1 : 0));
+  if (!opts.length) { $('h2hA').innerHTML = ''; $('h2hB').innerHTML = ''; $('h2hTable').innerHTML = '<tbody><tr><td class="na">אין חבילות בסינון הזה</td></tr></tbody>'; return; }
   if (!st.a || !opts.includes(st.a)) st.a = opts.find((o) => o.startsWith(UPS)) || opts[0];
   if (st.b !== ALL && (!st.b || !opts.includes(st.b))) st.b = opts.find((o) => !o.startsWith(UPS)) || opts[1];
   const sel = (cur, withAll) => (withAll ? '<option value="' + ALL + '"' + (cur === ALL ? ' selected' : '') + '>כל המתחרים</option>' : '') +
@@ -408,7 +411,13 @@ function renderH2H() {
     '<th>המתחרה הזול</th><th>מחיר המתחרה הזול</th>' +
     (all ? '<th>פער ₪ (א׳ פחות הזול)</th><th>פער % (ביחס לזול)</th>' : '') + '<th>מקום א׳</th></tr></thead><tbody>';
   const span = dims.length + (all ? compCols.length + 6 : 8);
-  if (!list.length) h += '<tr><td colspan="' + span + '" class="na">אין השוואות מתאימות בסינון הזה</td></tr>';
+  if (!list.length) {
+    // הסבר למה אין שורות: בכל שורה משווים רק חבילות מאותו אופן משלוח, יעד/מסלול ומשקל/סוג
+    const dimNames = dims.map((d) => d.label).join(', ');
+    const why = all ? 'אין מתחרים שנבחרו שמופיעים יחד עם ' + optName(st.a) + ' בסינון הזה.'
+      : 'שתי החבילות לא מופיעות באותה השוואה (' + dimNames + '). בוחרים חבילות מאותו ' + dims[0].label + ', או "כל המתחרים" בחבילה ב\'.';
+    h += '<tr><td colspan="' + span + '" class="na">' + esc(why) + '</td></tr>';
+  }
 
   let aWins = 0;
   const diffs = [], diffsNis = [];
@@ -416,7 +425,8 @@ function renderH2H() {
     const prices = Object.values(m.comps);
     const bestKey = Object.keys(m.comps).reduce((x, y) => (m.comps[y] < m.comps[x] ? y : x), Object.keys(m.comps)[0]);
     const best = bestKey ? m.comps[bestKey] : null;
-    const rowPrices = [m.a].concat(prices);
+    // הצבע נקבע רק לפי המחירים שמוצגים בשורה: מול חבילה אחת – רק א' מול ב', מול כל המתחרים – כולם
+    const rowPrices = all ? [m.a].concat(prices) : [m.a, m.b];
     const lo = Math.min(...rowPrices), hi = Math.max(...rowPrices);
     const cls = (p) => (rowPrices.length > 1 && p === lo ? 'cheap' : (rowPrices.length > 1 && p === hi ? 'exp' : ''));
     const rank = 1 + prices.filter((p) => p < m.a).length;
